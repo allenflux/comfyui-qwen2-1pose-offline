@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-qwen2-1pose-offline"
+description = "Offline-ready, memory-guarded repackaging of comfyui-qwen2.1pose with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.0.1"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-qwen2-1pose-offline"
+Upstream = "https://github.com/lufei-monkey/comfyui-qwen2.1pose.git"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "comfyui-qwen2.1pose (Offline)"
+Icon = ""
