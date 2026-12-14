@@ -1,25 +1,20 @@
-# qwen2.1pose
+<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Qwen 2.1 Pose · 按姿态参考图的比例计算对齐后的画布尺寸"></h1>
+
+<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/079-pose-canvas.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
 
 按姿态参考图的宽高比和目标面积计算对齐指定倍数的画布尺寸。另有照片质感调整工具，可压低油亮高光，细调肤质纹理和颗粒。
 
-[节点索引](#catalog)　·　[示例工作流 ↗](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/079-pose-canvas.json)　·　[打包说明](PACKAGING.md)　·　[许可协议](LICENSE)　·　[原版说明](#original)
-
 ## 使用示例
 
-```mermaid
-flowchart LR
-    A["载入姿态参考图"] --> B["指定目标像素面积"] --> C["设置尺寸对齐倍数"] --> D["取出保持比例的宽高"]
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![载入姿态参考图 → 指定目标像素面积 → 设置尺寸对齐倍数 → 取出保持比例的宽高](docs-cn/art/workflow.svg)
+
+<a name="install"></a>
 
 ## 安装与定位
 
 接口参考版本 **1.0.4**　·　**2** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
 
-在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
 
 ```bash
 comfy node install comfyui-qwen2-1pose-offline@1.0.4 --mode local --no-deps --exit-on-fail
@@ -31,7 +26,7 @@ comfy node install comfyui-qwen2-1pose-offline@1.0.4 --mode local --no-deps --ex
 
 ## 节点索引
 
-点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
 
 | 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
 |:---|:---|---:|:---|
@@ -44,15 +39,7 @@ comfy node install comfyui-qwen2-1pose-offline@1.0.4 --mode local --no-deps --ex
 
 工作流标识 `PhotoDeOil`　·　菜单 `image/postprocessing`
 
-```mermaid
-flowchart LR
-    N["真实感去油 / Photo De-Oil"]
-    A["image · IMAGE<br/>strength · FLOAT<br/>specular_rolloff · FLOAT<br/>desaturate · FLOAT<br/>另有 7 项"] -->|必填| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![真实感去油 / Photo De-Oil · 接线图](docs-cn/art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -75,15 +62,7 @@ flowchart LR
 
 工作流标识 `AutoPoseCanvasSize`　·　菜单 `image/transform`
 
-```mermaid
-flowchart LR
-    N["自动计算姿势画布尺寸 / Auto Pose Canvas Size"]
-    A["image · IMAGE<br/>target_area · INT<br/>multiple · INT"] -->|必填| N
-    N -->|输出| Z["width · INT<br/>height · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![自动计算姿势画布尺寸 / Auto Pose Canvas Size · 接线图](docs-cn/art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -92,6 +71,10 @@ flowchart LR
 | 必填 | `multiple` | `INT` | 8 ～ 128 |
 | 输出 1 | `width` | `INT` | 整数 |
 | 输出 2 | `height` | `INT` | 整数 |
+
+## 参考资料
+
+[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
 
 <a name="original"></a>
 
